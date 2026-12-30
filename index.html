@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fbf6f0" />
+  <meta name="description" content="Counting down to a day made of love." />
+  <title>Until Forever — Wedding Countdown</title>
+  <style>
+    :root {
+      --paper: #fbf6f0; --ink: #443a38; --muted: #8c7b75;
+      --rose: #bd817d; --gold: #b99a68; --line: rgba(132,105,91,.2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(225,190,177,.28), transparent 32%),
+        radial-gradient(ellipse at 88% 90%, rgba(220,199,164,.25), transparent 34%),
+        var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      display: grid; place-items: center; padding: 26px;
+    }
+    .page {
+      width: min(760px, 100%); min-height: min(760px, calc(100vh - 52px));
+      border: 1px solid var(--line); outline: 1px solid rgba(185,154,104,.16);
+      outline-offset: 7px; border-radius: 5px; padding: clamp(28px, 7vw, 70px) 22px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; position: relative; overflow: hidden;
+      background: rgba(255,253,250,.66); box-shadow: 0 22px 70px rgba(82,60,48,.07);
+    }
+    .page::before, .page::after {
+      content: "✧"; position: absolute; color: var(--gold); opacity: .55; font-size: 25px;
+    }
+    .page::before { top: 24px; left: 26px; }
+    .page::after { bottom: 24px; right: 26px; }
+    .eyebrow {
+      color: var(--rose); letter-spacing: .34em; text-transform: uppercase;
+      font: 11px/1.5 Arial, sans-serif; margin: 0 0 17px;
+    }
+    h1 { font-weight: 400; font-size: clamp(38px, 8vw, 66px); line-height: 1.05; margin: 0; }
+    .flourish { color: var(--gold); font-size: 25px; letter-spacing: .45em; margin: 18px 0 28px; }
+    .date { font: 12px Arial, sans-serif; letter-spacing: .24em; color: var(--muted); text-transform: uppercase; }
+    .countdown {
+      display: grid; grid-template-columns: repeat(4, minmax(58px, 1fr));
+      gap: clamp(8px, 3vw, 25px); width: min(560px, 100%); margin: 42px 0 14px;
+    }
+    .unit { padding: 8px 2px; }
+    .number { font: clamp(34px, 7vw, 56px)/1 Arial, sans-serif; font-weight: 300; font-variant-numeric: tabular-nums; color: #65504a; }
+    .label { font: 9px Arial, sans-serif; letter-spacing: .2em; color: var(--muted); margin-top: 12px; }
+    .quote-wrap { width: min(510px, 100%); margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--line); }
+    .quote-mark { color: var(--gold); font-size: 34px; line-height: .7; }
+    #quote { font-size: clamp(17px, 3.2vw, 22px); font-style: italic; line-height: 1.55; margin: 12px 0 10px; min-height: 3.1em; }
+    .quote-note { font: 9px Arial, sans-serif; letter-spacing: .23em; text-transform: uppercase; color: var(--muted); }
+    .footer { margin-top: 38px; font: 9px Arial, sans-serif; letter-spacing: .2em; color: #a7958e; text-transform: uppercase; }
+    @media (max-width: 420px) {
+      .countdown { gap: 2px; margin-top: 34px; }
+      .label { letter-spacing: .12em; font-size: 8px; }
+      .page { min-height: calc(100vh - 52px); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .page { animation: arrive 1s ease both; }
+      @keyframes arrive { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="eyebrow">A little countdown to forever</p>
+    <h1>Until Forever</h1>
+    <div class="flourish" aria-hidden="true">— ✧ —</div>
+    <div class="date">11 February 2027</div>
+
+    <section class="countdown" aria-label="Time remaining until the wedding">
+      <div class="unit"><div class="number" id="days">000</div><div class="label">DAYS</div></div>
+      <div class="unit"><div class="number" id="hours">00</div><div class="label">HOURS</div></div>
+      <div class="unit"><div class="number" id="minutes">00</div><div class="label">MINUTES</div></div>
+      <div class="unit"><div class="number" id="seconds">00</div><div class="label">SECONDS</div></div>
+    </section>
+
+    <div class="quote-wrap">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <p id="quote" aria-live="polite"></p>
+      <div class="quote-note">A thought about love, just for today</div>
+    </div>
+    <div class="footer">The best is yet to come</div>
+  </main>
+
+  <script>
+    // Wedding day begins at midnight in India (UTC+05:30).
+    const weddingDate = new Date("2027-02-10T18:30:00Z").getTime();
+
+    const quotes = [
+      "Whatever our souls are made of, his and mine are the same.",
+      "The best thing to hold onto in life is each other.",
+      "I have found the one whom my soul loves.",
+      "Love is not just looking at each other, it's looking in the same direction.",
+      "You are my today and all of my tomorrows.",
+      "In all the world, there is no heart for me like yours.",
+      "To love and be loved is to feel the sun from both sides.",
+      "A happy marriage is a long conversation which always seems too short.",
+      "Grow old with me; the best is yet to be.",
+      "Where there is love, there is life.",
+      "I would find you in any lifetime.",
+      "Home is wherever I am with you.",
+      "Every love story is beautiful, but ours is my favourite.",
+      "You make ordinary moments feel extraordinary.",
+      "Forever is a long time, but I wouldn't mind spending it by your side."
+    ];
+
+    // Select a fresh quote whenever the page is opened or refreshed.
+    document.getElementById("quote").textContent =
+      quotes[Math.floor(Math.random() * quotes.length)];
+
+    const pad = n => String(n).padStart(2, "0");
+    function updateCountdown() {
+      const remaining = weddingDate - Date.now();
+      if (remaining <= 0) {
+        document.querySelector(".countdown").innerHTML =
+          '<div style="grid-column:1/-1;font-size:clamp(27px,6vw,42px);font-style:italic">Today, and always. ♥</div>';
+        return;
+      }
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+      document.getElementById("days").textContent = String(days).padStart(3, "0");
+      document.getElementById("hours").textContent = pad(hours);
+      document.getElementById("minutes").textContent = pad(minutes);
+      document.getElementById("seconds").textContent = pad(seconds);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
